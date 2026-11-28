@@ -1,0 +1,68 @@
+<app-page-hero
+  image="/images/machines/profile-2.jpg"
+  [eyebrow]="lang.l(ui.machines.eyebrow)"
+  [title]="lang.l(ui.machines.pageTitle)"
+  [intro]="lang.l(ui.machines.intro)"
+  [crumbs]="[{ label: lang.l(ui.nav.machines) }]"
+/>
+
+<section class="list">
+  <div class="container-x">
+    @for (m of machines; track m.id; let i = $index; let odd = $odd) {
+      <article class="mc" [class.flip]="odd" [attr.id]="m.id">
+        <div class="mc-img" appReveal>
+          <img [src]="m.image" [alt]="lang.l(m.name)" width="1254" height="1254" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+          <span class="mc-num" aria-hidden="true">0{{ i + 1 }}</span>
+        </div>
+        <div class="mc-body" appReveal [revealDelay]="120">
+          <span class="eyebrow">{{ lang.l(m.tagline) }}</span>
+          <h2>{{ lang.l(m.name) }}</h2>
+          <p class="desc">{{ lang.l(m.description) }}</p>
+
+          <h3>{{ lang.l(ui.machines.uses) }}</h3>
+          <ul class="uses">
+            @for (u of m.uses; track u.en) {
+              <li><fa-icon [icon]="faCheck" />{{ lang.l(u) }}</li>
+            }
+          </ul>
+
+          <h3>{{ lang.l(ui.machines.products) }}</h3>
+          <div class="chips">
+            @for (p of m.productLinks; track p.slug) {
+              <a [routerLink]="['/products', p.slug]" class="chip">{{ lang.l(p.name) }}</a>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="proc bg-night grain">
+  <div class="container-x">
+    <span class="eyebrow" appReveal>{{ lang.l(ui.machines.processEyebrow) }}</span>
+    <h2 class="sec-title" appReveal [revealDelay]="80">{{ lang.l(ui.machines.processTitle) }}</h2>
+    <ol class="steps">
+      @for (s of process; track s.title.en; let i = $index) {
+        <li appReveal [revealDelay]="i * 90">
+          <span class="sn">0{{ i + 1 }}</span>
+          <h3>{{ lang.l(s.title) }}</h3>
+          <p>{{ lang.l(s.text) }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="why grain">
+  <div class="container-x">
+    <h2 class="sec-title" appReveal>{{ lang.l(ui.about.whyTitle) }}</h2>
+    <ul class="wl">
+      @for (w of why; track w.en) {
+        <li appReveal [revealDelay]="($index % 3) * 60"><span class="n">{{ $index + 1 }}</span>{{ lang.l(w) }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-section />

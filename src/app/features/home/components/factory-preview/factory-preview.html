@@ -1,0 +1,31 @@
+<section class="fac">
+  <div class="container-x grid">
+    <div class="copy">
+      <span class="eyebrow" appReveal>{{ lang.l(ui.factory.eyebrow) }}</span>
+      <h2 class="title" appReveal [revealDelay]="80">{{ lang.l(ui.factory.title) }}</h2>
+      <p class="text" appReveal [revealDelay]="140">{{ lang.l(ui.factory.text) }}</p>
+
+      <dl class="machines" appReveal [revealDelay]="200">
+        @for (m of machines; track m.id) {
+          <div>
+            <dt>{{ lang.l(m.name) }}</dt>
+            <dd>{{ lang.l(m.tagline) }}</dd>
+          </div>
+        }
+      </dl>
+
+      <a routerLink="/machines" class="btn btn-gold" appReveal [revealDelay]="260">
+        {{ lang.l(ui.factory.visit) }}
+        <fa-icon [icon]="faArrowRight" class="rtl-flip" />
+      </a>
+    </div>
+
+    <div class="collage">
+      @for (m of machines; track m.id; let i = $index) {
+        <a class="{{ ['a', 'b', 'c'][i] }}" routerLink="/machines" [fragment]="m.id" appReveal [revealDelay]="i * 150" [attr.aria-label]="lang.l(m.name)">
+          <img [src]="m.image" [alt]="lang.l(m.name)" loading="lazy" width="1254" height="1254" />
+        </a>
+      }
+    </div>
+  </div>
+</section>
