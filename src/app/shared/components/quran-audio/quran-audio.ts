@@ -1,13 +1,14 @@
 import { Component, DestroyRef, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faStop } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faStop } from '@fortawesome/free-solid-svg-icons';
 import { LanguageService } from '../../../core/services/LanguageService/language-service';
 import { SITE_CONFIG } from '../../../core/config/site-config';
 import { UI } from '../../../core/data/ui.data';
 
 const PLAYED_KEY = 'emadhassan-quran-played';
-const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'] as const;
+// بس الأحداث اللي المتصفح (خصوصًا الآيفون) بيعتبرها "تفاعل" يسمح بتشغيل الصوت
+const GESTURES = ['touchend', 'click', 'keydown'] as const;
 
 /**
  * تلاوة القرآن عند فتح الموقع:
@@ -27,7 +28,10 @@ export class QuranAudio {
   protected readonly lang = inject(LanguageService);
   protected readonly ui = UI;
   protected readonly faStop = faStop;
+  protected readonly faPlay = faPlay;
   protected readonly playing = signal(false);
+  /** المتصفح منع التشغيل التلقائي: بنظهر زرار "تشغيل التلاوة" */
+  protected readonly blocked = signal(false);
 
   private audio?: HTMLAudioElement;
   private due = false; // المدة خلصت ومستنيين نشغّل
@@ -62,25 +66,20 @@ export class QuranAudio {
     });
   }
 
-  /** أول تفاعل من الزائر: لو المدة خلصت نشغّل، لو لسه "نفتح" الصوت (مهم للآيفون) */
+  /** أول تفاعل من الزائر: لو المدة خلصت نشغّل، لو لسه "نفتح" الصوت عشان يشتغل في ميعاده */
   private readonly onGesture = (): void => {
-    if (!this.audio || this.done) return;
+    const a = this.audio;
+    if (!a || this.done) return;
     if (this.due) {
       this.tryPlay();
       return;
     }
     if (this.unlocked) return;
+    // play ثم pause فورًا جوه نفس اللمسة: الآيفون بيعتبر العنصر "مسموح" بعد كده ومفيش صوت بيطلع
     this.unlocked = true;
-    const a = this.audio;
-    a.muted = true;
-    a.play()
-      .then(() => {
-        if (this.due && !this.done) return; // المدة خلصت أثناء الفتح
-        a.pause();
-        a.currentTime = 0;
-        a.muted = false;
-      })
-      .catch(() => (a.muted = false));
+    a.play().catch(() => (this.unlocked = false));
+    a.pause();
+    a.currentTime = 0;
   };
 
   private tryPlay(): void {
@@ -91,6 +90,7 @@ export class QuranAudio {
     a.play()
       .then(() => {
         this.playing.set(true);
+        this.blocked.set(false);
         this.removeGestures();
         try {
           sessionStorage.setItem(PLAYED_KEY, '1');
@@ -99,8 +99,13 @@ export class QuranAudio {
         }
       })
       .catch(() => {
-        /* اتمنعت: هنشغّلها مع أول تفاعل (المستمعين لسه شغالين) */
+        // اتمنعت: بنظهر زرار التشغيل، وأي لمسة في الصفحة بتشغّلها
+        this.blocked.set(true);
       });
+  }
+
+  play(): void {
+    this.tryPlay();
   }
 
   stop(): void {
@@ -111,6 +116,7 @@ export class QuranAudio {
   private finish(): void {
     this.done = true;
     this.playing.set(false);
+    this.blocked.set(false);
     this.removeGestures();
   }
 

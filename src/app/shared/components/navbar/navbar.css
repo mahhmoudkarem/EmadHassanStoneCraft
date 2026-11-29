@@ -115,8 +115,10 @@
 /* actions */
 .actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
 }
 .lang-btn {
   display: inline-flex;
@@ -141,7 +143,10 @@
 }
 .phone-pill {
   display: none;
+  flex: none;
+  white-space: nowrap;
   align-items: center;
+  justify-content: center;
   gap: 9px;
   height: 44px;
   padding-inline: 16px;
@@ -160,8 +165,12 @@
 }
 .quote-btn {
   display: none;
-  padding: 12px 20px;
+  flex: none;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
   font-size: 13.5px;
+  white-space: nowrap;
 }
 .burger {
   display: inline-grid;
@@ -194,9 +203,9 @@
     justify-content: center;
   }
 }
-@media (min-width: 1280px) {
+/* الرقم كامل بيظهر بس على الشاشات الواسعة، غير كده أيقونة تليفون بس عشان مايلفّش */
+@media (min-width: 1440px) {
   .phone-pill {
-    display: inline-flex;
     width: auto;
     padding-inline: 16px;
   }
@@ -204,10 +213,12 @@
     display: inline;
   }
 }
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) {
   .phone-pill {
     display: inline-flex;
   }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
   /* 7 روابط: نصغّر شوية ونخفي زر العرض (موجود في صفحة التواصل والمنيو) عشان ما يلفّش */
   .links {
     gap: 18px;
@@ -217,6 +228,14 @@
   }
   .quote-btn {
     display: none;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .links {
+    gap: 24px;
+  }
+  .nav-link {
+    font-size: 16.5px;
   }
 }
 

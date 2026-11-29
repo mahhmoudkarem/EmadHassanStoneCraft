@@ -9,4 +9,14 @@
     <span class="txt">{{ lang.l(ui.nav.stopRecitation) }}</span>
     <span class="ico"><fa-icon [icon]="faStop" /></span>
   </button>
+} @else if (blocked()) {
+  <button
+    type="button"
+    class="qa pulse"
+    (click)="play()"
+    [attr.aria-label]="lang.l(ui.nav.playRecitation)"
+  >
+    <span class="txt">{{ lang.l(ui.nav.playRecitation) }}</span>
+    <span class="ico"><fa-icon [icon]="faPlay" /></span>
+  </button>
 }

@@ -31,6 +31,7 @@ export const UI = {
     primary: t('Main navigation', 'القائمة الرئيسية'),
     callUs: t('Call us', 'اتصل بنا'),
     stopRecitation: t('Stop recitation', 'إيقاف التلاوة'),
+    playRecitation: t('Play recitation', 'تشغيل التلاوة'),
     follow: t('Follow us', 'تابعنا'),
   },
 
