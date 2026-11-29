@@ -30,6 +30,7 @@ export const UI = {
     closeMenu: t('Close menu', 'إغلاق القائمة'),
     primary: t('Main navigation', 'القائمة الرئيسية'),
     callUs: t('Call us', 'اتصل بنا'),
+    stopRecitation: t('Stop recitation', 'إيقاف التلاوة'),
     follow: t('Follow us', 'تابعنا'),
   },
 

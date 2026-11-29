@@ -1,0 +1,12 @@
+@if (playing()) {
+  <button
+    type="button"
+    class="qa"
+    (click)="stop()"
+    [attr.aria-label]="lang.l(ui.nav.stopRecitation)"
+  >
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="txt">{{ lang.l(ui.nav.stopRecitation) }}</span>
+    <span class="ico"><fa-icon [icon]="faStop" /></span>
+  </button>
+}

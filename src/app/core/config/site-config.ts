@@ -35,6 +35,9 @@ export const SITE_CONFIG = {
   /** خريطة مدمجة في صفحة التواصل */
   mapEmbedUrl: 'https://maps.google.com/maps?q=29.950380,31.292276&z=16&hl=ar&output=embed',
 
+  /** تلاوة القرآن: بتشتغل مرة واحدة بعد فتح الموقع بالمدة دي (بالملّي ثانية) */
+  quranAudio: { src: '/audio/quran.mp3', delayMs: 6000 },
+
   /** حسابات السوشيال ميديا (بتظهر في الفوتر، صفحة التواصل، منيو الموبايل، وفي sameAs للـ SEO) */
   social: [
     {

@@ -11,7 +11,11 @@
   color: #fff;
   background: #1f9d55;
   border: 0;
+  padding: 0;
+  line-height: 1;
   border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
   box-shadow: 0 12px 28px rgba(31, 157, 85, 0.35);
   transition:
     transform 0.3s ease,
@@ -20,4 +24,19 @@
 .wa:hover {
   transform: translateY(-3px) scale(1.04);
   box-shadow: 0 16px 34px rgba(31, 157, 85, 0.45);
+}
+/* توسيط الأيقونة بالظبط (Safari على الآيفون كان بيزقها لفوق) */
+.wa fa-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  line-height: 0;
+}
+.wa fa-icon ::ng-deep svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  vertical-align: 0;
 }
