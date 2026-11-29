@@ -75,8 +75,8 @@ export const PROJECTS: Project[] = [
     image: img(7),
     title: { en: 'Curved balustrade', ar: 'درابزين منحني' },
     caption: {
-      en: 'Turned balusters following a curved terrace edge.',
-      ar: 'برامق مخروطة تتبع حافة تراس منحني.',
+      en: 'Square stone balusters following a curved terrace edge.',
+      ar: 'برامق حجرية مربعة تتبع حافة تراس منحني.',
     },
   },
 ];

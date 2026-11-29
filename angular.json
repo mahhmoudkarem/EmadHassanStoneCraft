@@ -5,7 +5,6 @@
     "packageManager": "npm",
     "analytics": "eb6262fb-c9c5-493d-a750-556a1cad64c8"
   },
-  
   "newProjectRoot": "projects",
   "projects": {
     "EmadHassan": {

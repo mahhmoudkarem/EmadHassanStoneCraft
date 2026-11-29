@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     },
     applications: [STAIRS, BALCONIES, GARDENS],
     cover: img('square-balusters', 1),
-    images: gallery('square-balusters', 7),
+    images: gallery('square-balusters', 8),
     alt: { en: 'Square stone balusters', ar: 'برامق حجرية مربعة' },
   },
   {
@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
     },
     applications: [STAIRS, BALCONIES, ENTRANCES],
     cover: img('round-balusters', 1),
-    images: gallery('round-balusters', 4),
+    images: gallery('round-balusters', 2),
     alt: { en: 'Turned stone balusters', ar: 'برامق حجرية مخروطة' },
   },
   {
