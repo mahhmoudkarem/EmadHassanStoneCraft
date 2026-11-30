@@ -68,7 +68,7 @@ export const MACHINES: Machine[] = [
       t('Turned (round) balusters', 'البرامق المدورة (الخرط)'),
       t('Bases, fountain and lantern parts', 'القواعد وأجزاء النوافير والفوانيس'),
     ],
-    products: ['columns', 'round-balusters', 'bases', 'fountains', 'lanterns'],
+    products: ['columns', 'round-balusters', 'bases', 'fountains', 'lanterns', 'sinks'],
   },
 ];
 

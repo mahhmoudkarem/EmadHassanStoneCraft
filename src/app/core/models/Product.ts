@@ -9,7 +9,8 @@ export type ProductSlug =
   | 'lanterns'
   | 'fountains'
   | 'cornices'
-  | 'column-slices';
+  | 'column-slices'
+  | 'sinks';
 
 export interface Product {
   id: number;

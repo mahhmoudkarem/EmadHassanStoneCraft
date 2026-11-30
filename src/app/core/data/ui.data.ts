@@ -95,8 +95,8 @@ export const UI = {
     eyebrow: t('THE COLLECTION', 'التشكيلة'),
     title: t('Our Products', 'منتجاتنا'),
     sub: t(
-      'Nine families of architectural stone, each made to your drawings and dimensions.',
-      'تسع عائلات من الحجر المعماري، تُصنَّع كلها وفق مخططاتك ومقاساتك.',
+      'Ten families of architectural stone, each made to your drawings and dimensions.',
+      'عشر عائلات من الحجر المعماري، تُصنَّع كلها وفق مخططاتك ومقاساتك.',
     ),
     pageTitle: t('Products & Collections', 'المنتجات والتشكيلات'),
     pageIntro: t(

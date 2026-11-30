@@ -13,7 +13,7 @@ const GARDENS = { en: 'Gardens & courtyards', ar: 'الحدائق والأفني
 const DECOR = { en: 'Architectural decoration', ar: 'الديكورات المعمارية' };
 
 /**
- * أقسام المنتجات (التسعة أقسام الواردة في بيانات الشركة).
+ * أقسام المنتجات (التسعة أقسام الواردة في بيانات الشركة + الأحواض الرخام).
  * الأوصاف الأساسية مأخوذة من ملف الشركة، ولا توجد مواصفات فنية (مقاسات/أوزان) لأنها غير موثقة.
  * لإضافة صور: ضعها في public/images/products/<slug>/ ثم زوّد العدد في gallery().
  */
@@ -29,7 +29,7 @@ export const PRODUCTS: Product[] = [
     },
     applications: [ENTRANCES, FACADES, INTERIORS, BALCONIES],
     cover: img('columns', 1),
-    images: gallery('columns', 15),
+    images: gallery('columns', 14),
     alt: { en: 'Natural stone column', ar: 'عمود حجري طبيعي' },
   },
   {
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     },
     applications: [STAIRS, BALCONIES, GARDENS],
     cover: img('square-balusters', 1),
-    images: gallery('square-balusters', 8),
+    images: gallery('square-balusters', 9),
     alt: { en: 'Square stone balusters', ar: 'برامق حجرية مربعة' },
   },
   {
@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
     },
     applications: [STAIRS, BALCONIES, ENTRANCES],
     cover: img('round-balusters', 1),
-    images: gallery('round-balusters', 2),
+    images: gallery('round-balusters', 3),
     alt: { en: 'Turned stone balusters', ar: 'برامق حجرية مخروطة' },
   },
   {
@@ -143,6 +143,20 @@ export const PRODUCTS: Product[] = [
     cover: img('column-slices', 1),
     images: gallery('column-slices', 4),
     alt: { en: 'Carved column slices', ar: 'شرائح أعمدة منحوتة' },
+  },
+  {
+    id: 10,
+    slug: 'sinks',
+    name: { en: 'Marble Sinks', ar: 'أحواض رخام' },
+    tagline: { en: 'Freestanding pedestal basins', ar: 'أحواض قائمة منحوتة من الرخام' },
+    description: {
+      en: 'Freestanding marble basins turned and carved from a single block of stone, with a polished bowl and finish. Made to the size and marble type you choose for bathrooms and guest washrooms.',
+      ar: 'أحواض رخام قائمة تُخرط وتُنحت من كتلة حجر واحدة، بحوض وتشطيب مصقول. تُصنَّع بالمقاس ونوع الرخام الذي تختاره للحمامات وحمامات الضيوف.',
+    },
+    applications: [INTERIORS, DECOR],
+    cover: img('sinks', 1),
+    images: gallery('sinks', 2),
+    alt: { en: 'Freestanding black marble sink', ar: 'حوض رخام أسود قائم' },
   },
 ];
 
