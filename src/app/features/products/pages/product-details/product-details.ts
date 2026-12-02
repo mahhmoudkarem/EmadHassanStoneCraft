@@ -83,7 +83,6 @@ export class ProductDetails implements OnDestroy {
           ar: `${p.seoTitle.ar} | عماد حسن للرخام والحجر`,
         },
         description: p.description,
-        image: p.cover,
         breadcrumb: [
           { name: UI.nav.products, path: '/products' },
           { name: p.name, path: `/products/${p.slug}` },

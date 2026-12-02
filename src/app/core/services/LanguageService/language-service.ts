@@ -25,7 +25,7 @@ export interface LocalizedText {
 export interface RouteSeo {
   title: LocalizedText;
   description: LocalizedText;
-  /** صورة المشاركة (مسار نسبي من public). الافتراضي og-image.jpg */
+  /** صورة المشاركة (مسار نسبي من public). الافتراضي og-logo.jpg (اللوجو) */
   image?: string;
   /** صفحات زي 404 مش عايزين جوجل يفهرسها */
   noindex?: boolean;
@@ -35,7 +35,8 @@ export interface RouteSeo {
   jsonLd?: (lang: Lang) => object;
 }
 
-const OG_IMAGE = '/images/logo/og-image.jpg';
+/** صورة المشاركة (واتساب/تليجرام/فيسبوك): اللوجو */
+const OG_IMAGE = '/images/logo/og-logo.jpg';
 
 const STORAGE_KEY = 'emadhassan-lang';
 

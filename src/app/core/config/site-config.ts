@@ -42,8 +42,8 @@ export const SITE_CONFIG = {
    */
   analytics: { gaId: '' as string },
 
-  /** تلاوة القرآن: بتشتغل مرة واحدة بعد فتح الموقع بالمدة دي (بالملّي ثانية) */
-  quranAudio: { src: '/audio/quran.mp3', delayMs: 6000 },
+  /** تلاوة القرآن: بتشتغل مرة واحدة أول ما الموقع يفتح (delayMs = 0). لو عايز تأخير حط المدة بالملّي ثانية */
+  quranAudio: { src: '/audio/quran.mp3', delayMs: 0 },
 
   /** حسابات السوشيال ميديا (بتظهر في الفوتر، صفحة التواصل، منيو الموبايل، وفي sameAs للـ SEO) */
   social: [
