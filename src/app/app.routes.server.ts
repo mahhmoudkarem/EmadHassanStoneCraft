@@ -9,6 +9,7 @@ import { PRODUCTS } from './core/data/products.data';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'about', renderMode: RenderMode.Prerender },
+  { path: 'stones', renderMode: RenderMode.Prerender },
   { path: 'products', renderMode: RenderMode.Prerender },
   {
     path: 'products/:slug',

@@ -6,6 +6,7 @@ import { AboutPreview } from '../../components/about-preview/about-preview';
 import { Applications } from '../../components/applications/applications';
 import { FactoryPreview } from '../../components/factory-preview/factory-preview';
 import { ServicesOverview } from '../../components/services-overview/services-overview';
+import { FaqSection } from '../../../../shared/components/faq-section/faq-section';
 import { CtaSection } from '../../../../shared/components/cta-section/cta-section';
 
 @Component({
@@ -17,6 +18,7 @@ import { CtaSection } from '../../../../shared/components/cta-section/cta-sectio
     Applications,
     FactoryPreview,
     ServicesOverview,
+    FaqSection,
     CtaSection,
   ],
   selector: 'app-home',

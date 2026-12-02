@@ -31,6 +31,8 @@ export interface RouteSeo {
   noindex?: boolean;
   /** مسار الـ breadcrumb للـ Structured Data (من غير الرئيسية) */
   breadcrumb?: { name: LocalizedText; path: string }[];
+  /** Structured Data إضافية للصفحة (زي FAQPage) */
+  jsonLd?: (lang: Lang) => object;
 }
 
 const OG_IMAGE = '/images/logo/og-image.jpg';
@@ -39,12 +41,12 @@ const STORAGE_KEY = 'emadhassan-lang';
 
 export const DEFAULT_SEO: RouteSeo = {
   title: {
-    en: 'Emad Hassan Stone Craft | Marble & Natural Stone Columns, Balusters & Cornices in Egypt',
-    ar: 'عماد حسن ستون كرافت | أعمدة وبرامق وكرانيش رخام وحجر طبيعي في مصر',
+    en: 'Emad Hassan Marble & Stone | Hashemi Stone & Marble Factory in Shaq El-Thoban, Egypt',
+    ar: 'عماد حسن للرخام والحجر | مصنع رخام وحجر هاشمي بشق الثعبان',
   },
   description: {
-    en: 'Emad Hassan Stone Craft: over 25 years manufacturing, shaping and cutting marble and natural stone in Egypt. Columns, capitals, balusters, cornices, fountains, lanterns and custom architectural stone for villas and facades.',
-    ar: 'عماد حسن ستون كرافت: خبرة تتجاوز 25 عامًا في تصنيع وتشكيل وخرط الرخام والحجر الطبيعي في مصر. أعمدة وتيجان وبرامق وكرانيش ونوافير وفوانيس وتصميمات حجر معماري حسب الطلب للفلل والواجهات.',
+    en: 'Marble and natural stone factory in Shaq El-Thoban, Cairo with 25+ years of experience. Hashemi stone, Pharaonic stone and Egyptian marble columns, capitals, cornices, balusters, fountains, lanterns and sinks, made to order for villas and façades.',
+    ar: 'مصنع رخام وحجر طبيعي في شق الثعبان بخبرة تتجاوز 25 عامًا. أعمدة وتيجان وكرانيش وبرامق ونوافير وفوانيس وأحواض من الحجر الهاشمي والفرعوني والرخام المصري، تصنيع حسب الطلب لواجهات الفلل.',
   },
 };
 
@@ -143,6 +145,7 @@ export class LanguageService {
     this.setLink('canonical', canonical);
     this.setJsonLd('ld-org', this.organizationLd());
     this.setJsonLd('ld-page', this.breadcrumbLd(seo, lang, canonical));
+    this.setJsonLd('ld-extra', seo.jsonLd?.(lang) ?? null);
   }
 
   private setLink(rel: string, href: string): void {
@@ -180,7 +183,14 @@ export class LanguageService {
       '@type': 'HomeAndConstructionBusiness',
       '@id': `${site}/#business`,
       name: 'Emad Hassan Stone Craft',
-      alternateName: ['عماد حسن ستون كرافت', 'Stone Craft', 'ستون كرافت'],
+      alternateName: [
+        'عماد حسن ستون كرافت',
+        'عماد حسن للرخام والحجر',
+        'مصنع عماد حسن للرخام',
+        'Emad Hassan Marble',
+        'Stone Craft',
+        'ستون كرافت',
+      ],
       description: DEFAULT_SEO.description.en,
       url: `${site}/`,
       logo: `${site}/images/logo/logo-mark.png`,
@@ -198,6 +208,7 @@ export class LanguageService {
         '@type': 'PostalAddress',
         streetAddress: SITE_CONFIG.address.street,
         addressLocality: SITE_CONFIG.address.locality,
+        addressRegion: 'Cairo Governorate',
         addressCountry: SITE_CONFIG.address.country,
       },
       hasMap: SITE_CONFIG.mapsUrl,
@@ -208,6 +219,14 @@ export class LanguageService {
       },
       areaServed: 'EG',
       knowsAbout: [
+        'رخام',
+        'حجر هاشمي',
+        'حجر فرعوني',
+        'رخام جلالة',
+        'أعمدة رخام',
+        'كرانيش حجر',
+        'برامق رخام',
+        'Hashemi stone',
         'Marble',
         'Natural stone',
         'Stone columns',

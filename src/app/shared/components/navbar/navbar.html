@@ -2,7 +2,14 @@
   <div class="container-x nav-row">
     <!-- Logo -->
     <a routerLink="/" class="brand" (click)="closeMenu()" [attr.aria-label]="lang.l(ui.brand.name)">
-      <img src="/images/logo/logo-mark-sm.webp" alt="" width="150" height="200" class="brand-mark" fetchpriority="high" />
+      <img
+        src="/images/logo/logo-mark-sm.webp"
+        alt=""
+        width="150"
+        height="200"
+        class="brand-mark"
+        fetchpriority="high"
+      />
       <span class="brand-text">
         <span class="brand-name">{{ lang.l(ui.brand.short) }}</span>
         <span class="brand-tag">{{ lang.l(ui.brand.tagline) }}</span>
@@ -62,7 +69,12 @@
   <span class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></span>
 
   <!-- Mobile menu: drops down from the top bar -->
-  <div id="mobile-menu" class="mobile-panel" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
+  <div
+    id="mobile-menu"
+    class="mobile-panel"
+    [class.open]="menuOpen()"
+    [attr.aria-hidden]="!menuOpen()"
+  >
     <nav class="container-x mobile-links" [attr.aria-label]="lang.l(ui.nav.primary)">
       @for (link of links; track link.path; let i = $index) {
         <a
@@ -83,7 +95,13 @@
           <fa-icon [icon]="faPhone" />
           <span dir="ltr">{{ site.phoneDisplay }}</span>
         </a>
-        <a routerLink="/contact" fragment="quote" class="btn btn-dark" (click)="closeMenu()" [attr.tabindex]="menuOpen() ? 0 : -1">
+        <a
+          routerLink="/contact"
+          fragment="quote"
+          class="btn btn-dark"
+          (click)="closeMenu()"
+          [attr.tabindex]="menuOpen() ? 0 : -1"
+        >
           {{ lang.l(ui.nav.quote) }}
           <fa-icon [icon]="faArrowRight" class="rtl-flip" />
         </a>

@@ -1,0 +1,80 @@
+:host {
+  display: block;
+}
+.grp {
+  padding-block: clamp(56px, 7vw, 100px) 0;
+}
+.cards {
+  display: grid;
+  gap: 1px;
+  margin-top: 36px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+}
+@media (min-width: 720px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.card {
+  padding: 34px 30px 38px;
+  background: var(--color-ivory);
+  transition: background 0.3s ease;
+}
+.card:hover {
+  background: #fffdf8;
+}
+.num {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--color-gold);
+}
+.card h3 {
+  margin-top: 18px;
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--color-espresso);
+}
+.card p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-mute);
+}
+.prods {
+  padding-block: clamp(56px, 7vw, 100px);
+}
+.note {
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.chip {
+  padding: 8px 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--color-espresso);
+  text-decoration: none;
+  border: 1px solid var(--color-line);
+  background: var(--color-ivory);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.chip:hover {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}

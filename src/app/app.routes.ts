@@ -1,19 +1,39 @@
 import { Routes } from '@angular/router';
-import { RouteSeo } from './core/services/LanguageService/language-service';
+import { FAQ } from './core/data/stones.data';
+import { DEFAULT_SEO, RouteSeo } from './core/services/LanguageService/language-service';
 
-/** بيانات SEO للراوت + breadcrumb تلقائي للـ Structured Data */
+/**
+ * بيانات SEO للراوت:
+ * crumb = الاسم القصير (breadcrumb)، title/desc = اللي بيظهر في نتايج جوجل (فيه الكلمات المفتاحية)
+ */
 const seo = (
   path: string,
+  crumbEn: string,
+  crumbAr: string,
   titleEn: string,
   titleAr: string,
   descEn: string,
   descAr: string,
 ): { seo: RouteSeo } => ({
   seo: {
-    title: { en: `${titleEn} | Emad Hassan Stone Craft`, ar: `${titleAr} | عماد حسن ستون كرافت` },
+    title: {
+      en: `${titleEn} | Emad Hassan Stone Craft`,
+      ar: `${titleAr} | عماد حسن للرخام والحجر`,
+    },
     description: { en: descEn, ar: descAr },
-    breadcrumb: [{ name: { en: titleEn, ar: titleAr }, path }],
+    breadcrumb: [{ name: { en: crumbEn, ar: crumbAr }, path }],
   },
+});
+
+/** FAQPage للرئيسية (نفس الأسئلة الظاهرة في الصفحة) */
+const faqLd = (lang: 'en' | 'ar') => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({
+    '@type': 'Question',
+    name: f.q[lang],
+    acceptedAnswer: { '@type': 'Answer', text: f.a[lang] },
+  })),
 });
 
 export const routes: Routes = [
@@ -23,7 +43,21 @@ export const routes: Routes = [
     children: [
       {
         path: '',
+        data: { seo: { ...DEFAULT_SEO, jsonLd: faqLd } satisfies RouteSeo },
         loadComponent: () => import('./features/home/pages/home/home').then((m) => m.Home),
+      },
+      {
+        path: 'stones',
+        data: seo(
+          '/stones',
+          'Marble & Stone Types',
+          'أنواع الرخام والحجر',
+          'Hashemi Stone, Pharaonic Stone & Egyptian Marble Types',
+          'الحجر الهاشمي والفرعوني وأنواع الرخام المصري',
+          'The marble and natural stones we shape: Hashemi stone, Pharaonic stone, Baladi stone, Galala, Trista, Silvia and Sunny marble, and what each is best for.',
+          'أنواع الرخام والحجر التي نشكّلها: الحجر الهاشمي والفرعوني والبلدي، ورخام الجلالة والتريستا والسيلفيا والصني، واستخدامات كل نوع.',
+        ),
+        loadComponent: () => import('./features/stones/pages/stones/stones').then((m) => m.Stones),
       },
       {
         path: 'about',
@@ -31,8 +65,10 @@ export const routes: Routes = [
           '/about',
           'About Us',
           'من نحن',
-          'Emad Hassan manufactures, shapes and cuts marble and natural stone, with more than 25 years of experience.',
-          'شركة عماد حسن متخصصة في تصنيع وتشكيل وخرط الرخام والحجر الطبيعي بخبرة تتجاوز 25 عامًا.',
+          'Marble & Natural Stone Factory in Shaq El-Thoban',
+          'مصنع رخام وحجر طبيعي في شق الثعبان',
+          'Emad Hassan is a marble and natural stone factory in Shaq El-Thoban, Cairo, with 25+ years of experience cutting, shaping and turning Hashemi stone, Pharaonic stone and Egyptian marble.',
+          'عماد حسن مصنع رخام وحجر طبيعي في شق الثعبان بالقاهرة، بخبرة تتجاوز 25 عامًا في تقطيع وتشكيل وخرط الحجر الهاشمي والفرعوني والرخام المصري.',
         ),
         loadComponent: () => import('./features/about/pages/about/about').then((m) => m.About),
       },
@@ -42,8 +78,10 @@ export const routes: Routes = [
           '/products',
           'Products',
           'المنتجات',
-          'Marble and natural stone columns, capitals, bases, square and round balusters, lanterns, fountains, cornices and column slices, made to order in Egypt.',
-          'أعمدة رخام وحجر طبيعي، تيجان وقواعد، برامق مربعة ومدورة، فوانيس ونوافير وكرانيش وشرائح أعمدة، تصنيع حسب الطلب في مصر.',
+          'Marble & Hashemi Stone Products: Columns, Cornices, Balusters',
+          'منتجات الرخام والحجر الهاشمي: أعمدة وكرانيش وبرامق',
+          'Marble and Hashemi stone columns, capitals, bases, square and round balusters, cornices, column slices, fountains, lanterns and marble sinks, made to order in Egypt.',
+          'أعمدة رخام وحجر هاشمي، تيجان وقواعد، برامق مربعة ومدورة، كرانيش وشرائح أعمدة، نوافير وفوانيس وأحواض رخام، تصنيع حسب الطلب في مصر.',
         ),
         loadComponent: () =>
           import('./features/products/pages/products/products').then((m) => m.Products),
@@ -62,8 +100,10 @@ export const routes: Routes = [
           '/projects',
           'Projects',
           'الأعمال',
-          'Executed works featuring Emad Hassan columns, balustrades, cornices and carved stone.',
-          'أعمال منفّذة تظهر فيها أعمدة ودرابزينات وكرانيش وحجر منحوت من عماد حسن.',
+          'Marble & Hashemi Stone Villa Façades',
+          'أعمال واجهات فلل بالرخام والحجر الهاشمي',
+          'Villa façades, entrances and terraces featuring our marble and Hashemi stone columns, cornices and balustrades.',
+          'واجهات ومداخل وتراسات فلل بأعمدة وكرانيش ودرابزينات من الرخام والحجر الهاشمي من تصنيع عماد حسن.',
         ),
         loadComponent: () =>
           import('./features/projects/pages/projects/projects').then((m) => m.Projects),
@@ -74,6 +114,8 @@ export const routes: Routes = [
           '/machines',
           'Machinery',
           'الماكينات',
+          'Marble & Stone Cutting, Profiling and Turning Machines',
+          'ماكينات خرط وتشكيل وتقطيع الرخام والحجر',
           'Our marble and stone machinery: cornice profile machine, automatic cutting & profiling saw and stone lathe, and what each one produces.',
           'ماكينات مصنع عماد حسن للرخام والحجر: ماكينة بروفايل الكرانيش، منشار القص والبروفايل الأوتوماتيكي، ومخرطة الحجر، وما تنتجه كل ماكينة.',
         ),
@@ -88,8 +130,10 @@ export const routes: Routes = [
           '/services',
           'Services',
           'الخدمات',
-          'Cutting, shaping and manufacturing of columns, balusters, cornices, fountains and custom stone designs.',
-          'خرط وتشكيل وتصنيع الأعمدة والبرامق والكرانيش والنوافير وتصميمات الحجر الخاصة.',
+          'Marble & Hashemi Stone Cutting, Turning and Shaping',
+          'خرط وتشكيل الرخام والحجر الهاشمي',
+          'Cutting, turning and shaping of marble and Hashemi stone: columns, balusters, cornices, fountains and custom stone designs to your drawings.',
+          'خرط وتشكيل وتقطيع الرخام والحجر الهاشمي: أعمدة وبرامق وكرانيش ونوافير وتصميمات حجر خاصة حسب رسوماتك.',
         ),
         loadComponent: () =>
           import('./features/services/pages/services/services').then((m) => m.Services),
@@ -100,8 +144,10 @@ export const routes: Routes = [
           '/contact',
           'Contact Us',
           'تواصل معنا',
-          'Call, WhatsApp or request a quotation from Emad Hassan Stone Craft.',
-          'اتصل أو راسلنا على واتساب أو اطلب عرض سعر من عماد حسن ستون كرافت.',
+          'Contact a Marble & Stone Factory in Shaq El-Thoban',
+          'تواصل مع مصنع رخام وحجر في شق الثعبان',
+          'Call, WhatsApp or request a quotation from Emad Hassan marble and stone factory in Shaq El-Thoban, Cairo.',
+          'اتصل أو راسلنا على واتساب أو اطلب عرض سعر من مصنع عماد حسن للرخام والحجر في شق الثعبان بالقاهرة.',
         ),
         loadComponent: () =>
           import('./features/contact/pages/contact/contact').then((m) => m.Contact),

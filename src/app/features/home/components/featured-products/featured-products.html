@@ -10,12 +10,20 @@
 
     <ol class="list" (mouseleave)="active.set(null)">
       @for (p of products; track p.id; let i = $index) {
-        <li class="row" [class.dim]="active() !== null && active() !== i" (mouseenter)="active.set(i)" appReveal [revealDelay]="($index % 3) * 60">
+        <li
+          class="row"
+          [class.dim]="active() !== null && active() !== i"
+          (mouseenter)="active.set(i)"
+          appReveal
+          [revealDelay]="($index % 3) * 60"
+        >
           <a [routerLink]="['/products', p.slug]" [attr.aria-label]="lang.l(p.name)">
             <span class="n">{{ num(i) }}</span>
             <span class="name">{{ lang.l(p.name) }}</span>
             <span class="tag">{{ lang.l(p.tagline) }}</span>
-            <span class="thumb"><img [src]="p.cover" alt="" loading="lazy" decoding="async" width="200" height="260" /></span>
+            <span class="thumb"
+              ><img [src]="p.cover" alt="" loading="lazy" decoding="async" width="200" height="260"
+            /></span>
             <fa-icon [icon]="faArrowRight" class="go rtl-flip" />
           </a>
         </li>
@@ -24,7 +32,13 @@
   </div>
 
   <!-- معاينة تتبع المؤشر (ديسكتوب فقط) -->
-  <div class="preview" [class.show]="active() !== null" [style.left.px]="x()" [style.top.px]="y()" aria-hidden="true">
+  <div
+    class="preview"
+    [class.show]="active() !== null"
+    [style.left.px]="x()"
+    [style.top.px]="y()"
+    aria-hidden="true"
+  >
     <div class="pv-arch">
       @for (p of products; track p.id; let i = $index) {
         <img [src]="p.cover" alt="" [class.on]="active() === i" decoding="async" />

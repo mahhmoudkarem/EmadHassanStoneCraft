@@ -54,7 +54,9 @@
       <div class="rel">
         @for (r of related(); track r.id) {
           <a [routerLink]="['/products', r.slug]" class="rc" appReveal [revealDelay]="$index * 90">
-            <div class="rf"><img [src]="r.cover" [alt]="lang.l(r.name)" loading="lazy" width="600" height="700" /></div>
+            <div class="rf">
+              <img [src]="r.cover" [alt]="lang.l(r.name)" loading="lazy" width="600" height="700" />
+            </div>
             <h3>{{ lang.l(r.name) }}</h3>
             <p>{{ lang.l(r.tagline) }}</p>
           </a>
@@ -66,7 +68,11 @@
   <app-cta-section />
 
   @if (lightboxStart() !== null) {
-    <app-image-lightbox [items]="lightboxItems()" [start]="lightboxStart()!" (closed)="lightboxStart.set(null)" />
+    <app-image-lightbox
+      [items]="lightboxItems()"
+      [start]="lightboxStart()!"
+      (closed)="lightboxStart.set(null)"
+    />
   }
 } @else {
   <app-not-found />

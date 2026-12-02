@@ -55,13 +55,13 @@ export const UI = {
   },
 
   hero: {
-    eyebrow: t('MARBLE & NATURAL STONE', 'الرخام والحجر الطبيعي'),
+    eyebrow: t('MARBLE & STONE FACTORY · SHAQ EL-THOBAN', 'مصنع رخام وحجر · شق الثعبان'),
     titleA: t('Emad Hassan', 'عماد حسن'),
     titleB: t('Stone Craft', 'ستون كرافت'),
-    subtitle: t('Columns, balustrades & architectural stone', 'أعمدة ودرابزينات وحجر معماري'),
+    subtitle: t('Marble, Hashemi stone & architectural stone', 'رخام وحجر هاشمي وحجر معماري'),
     text: t(
-      'More than 25 years shaping, cutting and carving marble and natural stone: columns, capitals, balusters, cornices and fountains, made to your design for Egypt and export markets.',
-      'خبرة تتجاوز 25 عامًا في تشكيل وخرط ونحت الرخام والحجر الطبيعي: أعمدة وتيجان وبرامق وكرانيش ونوافير تُصنَّع حسب تصميمك، للسوق المصري وأسواق التصدير.',
+      'More than 25 years shaping, cutting and carving marble, Hashemi and Pharaonic stone: columns, capitals, balusters, cornices and fountains, made to your design for Egypt and export markets.',
+      'خبرة تتجاوز 25 عامًا في تشكيل وخرط ونحت الرخام والحجر الهاشمي والفرعوني: أعمدة وتيجان وبرامق وكرانيش ونوافير تُصنَّع حسب تصميمك، للسوق المصري وأسواق التصدير.',
     ),
     caption: t('Stone stair, balustrade and columned entrance', 'سلم حجري ودرابزين ومدخل بأعمدة'),
     badgeNumber: t('25+', '+25'),
@@ -176,6 +176,27 @@ export const UI = {
       'يضم المصنع ماكينات متخصصة تساعد على تنفيذ مجموعة متنوعة من منتجات الرخام والحجر الطبيعي، مع مرونة في الأشكال والمقاسات وفقًا لاحتياجات العملاء.',
     ),
     visit: t('See our machinery', 'تعرّف على ماكيناتنا'),
+  },
+
+  stones: {
+    eyebrow: t('OUR MATERIALS', 'الخامات'),
+    title: t('Marble & stone types we shape', 'أنواع الرخام والحجر التي نشكّلها'),
+    intro: t(
+      'From Hashemi and Pharaonic stone to Egyptian Galala and Trista marble: the materials we turn into columns, cornices, balusters and fountains, and what each one suits best.',
+      'من الحجر الهاشمي والفرعوني إلى رخام الجلالة والتريستا المصري: الخامات التي نحوّلها إلى أعمدة وكرانيش وبرامق ونوافير، واستخدامات كل منها.',
+    ),
+    stonesTitle: t('Natural stone', 'الحجر الطبيعي'),
+    marbleTitle: t('Marble', 'الرخام'),
+    note: t(
+      'Not sure which stone suits your project? Send us a photo and the dimensions and we will recommend the right material.',
+      'محتار تختار أي خامة؟ ابعت لنا صورة المكان والمقاسات ونرشّح لك الخامة المناسبة.',
+    ),
+    link: t('Marble & stone types', 'أنواع الرخام والحجر'),
+  },
+
+  faq: {
+    eyebrow: t('FAQ', 'أسئلة شائعة'),
+    title: t('Questions about marble & stone', 'أسئلة عن الرخام والحجر'),
   },
 
   machines: {

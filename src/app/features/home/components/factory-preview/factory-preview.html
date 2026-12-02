@@ -22,7 +22,14 @@
 
     <div class="collage">
       @for (m of machines; track m.id; let i = $index) {
-        <a class="{{ ['a', 'b', 'c'][i] }}" routerLink="/machines" [fragment]="m.id" appReveal [revealDelay]="i * 150" [attr.aria-label]="lang.l(m.name)">
+        <a
+          class="{{ ['a', 'b', 'c'][i] }}"
+          routerLink="/machines"
+          [fragment]="m.id"
+          appReveal
+          [revealDelay]="i * 150"
+          [attr.aria-label]="lang.l(m.name)"
+        >
           <img [src]="m.image" [alt]="lang.l(m.name)" loading="lazy" width="1254" height="1254" />
         </a>
       }

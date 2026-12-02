@@ -25,7 +25,15 @@
     @if (image()) {
       <div class="pic" appReveal [revealDelay]="120">
         <div class="arch-frame">
-          <img appParallax [speed]="0.04" [src]="image()" [alt]="imageAlt()" width="800" height="1000" fetchpriority="high" />
+          <img
+            appParallax
+            [speed]="0.04"
+            [src]="image()"
+            [alt]="imageAlt()"
+            width="800"
+            height="1000"
+            fetchpriority="high"
+          />
         </div>
         <span class="orn" aria-hidden="true"></span>
       </div>

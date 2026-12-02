@@ -79,8 +79,8 @@ export class ProductDetails implements OnDestroy {
       }
       this.lang.setPageSeo({
         title: {
-          en: `${p.name.en} | Emad Hassan Stone Craft`,
-          ar: `${p.name.ar} | عماد حسن ستون كرافت`,
+          en: `${p.seoTitle.en} | Emad Hassan Stone Craft`,
+          ar: `${p.seoTitle.ar} | عماد حسن للرخام والحجر`,
         },
         description: p.description,
         image: p.cover,

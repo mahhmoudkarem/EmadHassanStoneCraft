@@ -17,7 +17,9 @@
       <h3 class="foot-h">{{ lang.l(ui.footer.explore) }}</h3>
       <ul>
         @for (l of links; track l.path) {
-          <li><a [routerLink]="l.path">{{ lang.l(l.label) }}</a></li>
+          <li>
+            <a [routerLink]="l.path">{{ lang.l(l.label) }}</a>
+          </li>
         }
       </ul>
     </div>
@@ -26,7 +28,9 @@
       <h3 class="foot-h">{{ lang.l(ui.footer.collection) }}</h3>
       <ul>
         @for (p of products; track p.id) {
-          <li><a [routerLink]="['/products', p.slug]">{{ lang.l(p.name) }}</a></li>
+          <li>
+            <a [routerLink]="['/products', p.slug]">{{ lang.l(p.name) }}</a>
+          </li>
         }
       </ul>
     </div>
@@ -36,11 +40,15 @@
       <ul class="contact-list">
         @for (p of site.phones; track p.tel) {
           <li>
-            <a [href]="'tel:' + p.tel" class="ph"><fa-icon [icon]="faPhone" /><span dir="ltr">{{ p.display }}</span></a>
+            <a [href]="'tel:' + p.tel" class="ph"
+              ><fa-icon [icon]="faPhone" /><span dir="ltr">{{ p.display }}</span></a
+            >
           </li>
         }
         <li>
-          <a [href]="'mailto:' + site.email"><fa-icon [icon]="faEnvelope" /><span dir="ltr">{{ site.email }}</span></a>
+          <a [href]="'mailto:' + site.email"
+            ><fa-icon [icon]="faEnvelope" /><span dir="ltr">{{ site.email }}</span></a
+          >
         </li>
         <li class="addr">
           <a [href]="site.mapsUrl" target="_blank" rel="noopener noreferrer">
@@ -62,16 +70,43 @@
       <p>
         @if (lang.isArabic()) {
           تم تطوير الموقع بواسطة
-          <bdi dir="ltr"><a href="https://portfolio-red-iota-53.vercel.app/" target="_blank" rel="noopener noreferrer">Mahmoud Karem</a>
-          (<a href="https://fekradigitalagency.vercel.app/" target="_blank" rel="noopener noreferrer">Fekra Digital Agency</a>)</bdi>
+          <bdi dir="ltr"
+            ><a
+              href="https://portfolio-red-iota-53.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Mahmoud Karem</a
+            >
+            (<a
+              href="https://fekradigitalagency.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Fekra Digital Agency</a
+            >)</bdi
+          >
           بالتعاون مع
-          <bdi dir="ltr"><a href="https://www.instagram.com/benzed.me" target="_blank" rel="noopener noreferrer">Benzed X Marketing</a></bdi>
+          <bdi dir="ltr"
+            ><a href="https://www.instagram.com/benzed.me" target="_blank" rel="noopener noreferrer"
+              >Benzed X Marketing</a
+            ></bdi
+          >
         } @else {
           Website developed by
-          <a href="https://portfolio-red-iota-53.vercel.app/" target="_blank" rel="noopener noreferrer">Mahmoud Karem</a>
-          (<a href="https://fekradigitalagency.vercel.app/" target="_blank" rel="noopener noreferrer">Fekra Digital Agency</a>)
-          in collaboration with
-          <a href="https://www.instagram.com/benzed.me" target="_blank" rel="noopener noreferrer">Benzed X Marketing</a>
+          <a
+            href="https://portfolio-red-iota-53.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Mahmoud Karem</a
+          >
+          (<a
+            href="https://fekradigitalagency.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Fekra Digital Agency</a
+          >) in collaboration with
+          <a href="https://www.instagram.com/benzed.me" target="_blank" rel="noopener noreferrer"
+            >Benzed X Marketing</a
+          >
         }
         <span class="dot" aria-hidden="true">&middot;</span>
         <a href="tel:+201554889771" dir="ltr">01554889771</a>

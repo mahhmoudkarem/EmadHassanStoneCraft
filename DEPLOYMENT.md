@@ -1,19 +1,34 @@
 # Emad Hassan Stone Craft – دليل التشغيل والرفع
 
-## ⚠️ قبل أي حاجة: الدومين
+## الدومين: emadhassan-eg.com ✅
 
-افتح `src/app/core/config/site-config.ts` وغيّر:
+متظبط بالفعل في `src/app/core/config/site-config.ts` (`siteUrl`)، ومنه بيتولّد:
+`canonical` – `og:url` – `sitemap.xml` – `robots.txt` – الـ JSON-LD.
+`vercel.json` بيحوّل `www.emadhassan-eg.com` و `emad-hassan-stone-craft.vercel.app` على الدومين الأساسي (301) عشان جوجل يفهرس نسخة واحدة بس.
 
-```ts
-siteUrl: 'https://emadhassanstonecraft.com',
-```
-
-للدومين الحقيقي (بدون `/` في الآخر). ده بيتحدث منه تلقائيًا:
-`canonical` – `og:url` / `og:image` – `sitemap.xml` – `robots.txt` – الـ JSON-LD – و`allowedHosts` في السيرفر.
-
-بعد التعديل لازم `npm run build` تاني.
+### ربط الدومين (Hostinger → Vercel)
+1. Vercel → المشروع → Settings → Domains → Add: `emadhassan-eg.com` و `www.emadhassan-eg.com`
+   (خلّي `emadhassan-eg.com` هو الأساسي، و`www` Redirect ليه).
+2. Hostinger → Domains → DNS / Nameservers → DNS records:
+   - امسح أي `A` record قديم لـ `@`
+   - `A`  → Name: `@`   → Value: `76.76.21.21`
+   - `CNAME` → Name: `www` → Value: `cname.vercel-dns.com`
+3. استنى من 10 دقايق لساعتين، Vercel هيعمل SSL لوحده.
 
 ---
+
+## إحصائيات الزوار
+
+### Vercel Analytics (شغال في الكود جاهز)
+Vercel → المشروع → **Analytics** → **Enable**. بعد كده هتلاقي: عدد الزوار، أكتر الصفحات زيارة، الدول، الأجهزة، والمواقع اللي جت منها الزيارات.
+
+### Google Analytics 4 (اختياري، تفاصيل أكتر ومجاني بالكامل)
+1. https://analytics.google.com → Create property → Web → اكتب الدومين.
+2. انسخ الـ Measurement ID (شكله `G-XXXXXXXXXX`).
+3. حطه في `site-config.ts`: `analytics: { gaId: 'G-XXXXXXXXXX' }` واعمل build/push.
+
+### الكلمات اللي الناس بتدوّر بيها ووصلتهم للموقع
+دي بتظهر في **Google Search Console** بس (خطوات تحت): Performance → Queries.
 
 ## التشغيل محليًا
 
@@ -30,7 +45,7 @@ npm run build
 
 الأمر ده بيعمل 3 حاجات:
 1. `prebuild` → يولّد `public/sitemap.xml` و `public/robots.txt` من الدومين والمنتجات.
-2. `ng build` → يعمل prerender لـ 16 صفحة (كل الصفحات + صفحة الماكينات + صفحات المنتجات التسعة).
+2. `ng build` → يعمل prerender لـ 18 صفحة (كل الصفحات + الماكينات + أنواع الرخام والحجر + صفحات المنتجات العشرة).
 3. `postbuild` → يعمل `404.html` للاستضافات الـ static.
 
 الناتج في `dist/EmadHassan/`:
@@ -86,7 +101,9 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 
 ## بعد الرفع (SEO)
 
-1. **Google Search Console** → أضف الدومين → Sitemaps → اكتب `sitemap.xml` → Submit.
+1. **Google Search Console** (https://search.google.com/search-console):
+   Add property → **Domain** → `emadhassan-eg.com` → هيديك TXT record → حطه في Hostinger DNS → Verify.
+   بعدها: Sitemaps → اكتب `sitemap.xml` → Submit. ومن URL Inspection اطلب Indexing للرئيسية و`/stones` و`/products`.
 2. **Google Business Profile** باسم الشركة والعنوان والأرقام (بيفرق جدًا في البحث المحلي).
 3. اختبر:
    - https://search.google.com/test/rich-results (الـ Structured Data)
@@ -103,5 +120,8 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 | المنتجات وصورها | `src/app/core/data/products.data.ts` + `public/images/products/<slug>/` |
 | الأعمال | `src/app/core/data/projects.data.ts` + `public/images/projects/` |
 | الماكينات (صفحة /machines) | `src/app/core/data/machines.data.ts` + `public/images/machines/` |
+| أنواع الرخام والحجر (صفحة /stones) + الأسئلة الشائعة | `src/app/core/data/stones.data.ts` |
+| عناوين المنتجات في جوجل | `seoTitle` في `products.data.ts` |
+| إحصائيات (Google Analytics) | `analytics.gaId` في `site-config.ts` |
 | اللوكيشن (الخريطة) | `geo` و `mapsUrl` و `mapEmbedUrl` في `site-config.ts` |
 | عنوان ووصف كل صفحة لجوجل | `src/app/app.routes.ts` |

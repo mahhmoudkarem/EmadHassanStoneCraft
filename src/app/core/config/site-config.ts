@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
    * مستخدم في: canonical, og:url, og:image, sitemap.xml, robots.txt, JSON-LD, allowedHosts.
    * غيّره للدومين الحقيقي قبل الرفع، وبعدها اعمل npm run build.
    */
-  siteUrl: 'https://emadhassanstonecraft.com',
+  siteUrl: 'https://emadhassan-eg.com',
 
   /** رقم واتساب بالصيغة الدولية بدون + أو مسافات */
   whatsappNumber: '201016835110',
@@ -34,6 +34,13 @@ export const SITE_CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/4GkoQZ2fwP2YPxbXA',
   /** خريطة مدمجة في صفحة التواصل */
   mapEmbedUrl: 'https://maps.google.com/maps?q=29.950380,31.292276&z=16&hl=ar&output=embed',
+
+  /**
+   * إحصائيات الزوار.
+   * gaId: Google Analytics 4 Measurement ID (زي 'G-ABC123XYZ') — سيبه فاضي لو مش هتستخدمه.
+   * Vercel Analytics شغال تلقائي (فعّله من لوحة Vercel).
+   */
+  analytics: { gaId: '' as string },
 
   /** تلاوة القرآن: بتشتغل مرة واحدة بعد فتح الموقع بالمدة دي (بالملّي ثانية) */
   quranAudio: { src: '/audio/quran.mp3', delayMs: 6000 },

@@ -11,7 +11,13 @@
     @for (m of machines; track m.id; let i = $index; let odd = $odd) {
       <article class="mc" [class.flip]="odd" [attr.id]="m.id">
         <div class="mc-img" appReveal>
-          <img [src]="m.image" [alt]="lang.l(m.name)" width="1254" height="1254" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+          <img
+            [src]="m.image"
+            [alt]="lang.l(m.name)"
+            width="1254"
+            height="1254"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          />
           <span class="mc-num" aria-hidden="true">0{{ i + 1 }}</span>
         </div>
         <div class="mc-body" appReveal [revealDelay]="120">
@@ -59,7 +65,10 @@
     <h2 class="sec-title" appReveal>{{ lang.l(ui.about.whyTitle) }}</h2>
     <ul class="wl">
       @for (w of why; track w.en) {
-        <li appReveal [revealDelay]="($index % 3) * 60"><span class="n">{{ $index + 1 }}</span>{{ lang.l(w) }}</li>
+        <li appReveal [revealDelay]="($index % 3) * 60">
+          <span class="n">{{ $index + 1 }}</span
+          >{{ lang.l(w) }}
+        </li>
       }
     </ul>
   </div>

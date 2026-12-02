@@ -21,6 +21,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 1,
     slug: 'columns',
+    seoTitle: {
+      en: 'Marble & Hashemi Stone Columns – Corinthian, Ionic & Fluted',
+      ar: 'أعمدة رخام وحجر هاشمي – كورنثي وأيوني ومقلوز',
+    },
     name: { en: 'Marble & Stone Columns', ar: 'الأعمدة الرخامية والحجرية' },
     tagline: { en: 'Fluted, twisted and carved shafts', ar: 'أعمدة سادة ومحززة ومحفورة' },
     description: {
@@ -35,6 +39,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 2,
     slug: 'capitals',
+    seoTitle: {
+      en: 'Marble & Stone Column Capitals – Corinthian and Ionic',
+      ar: 'تيجان أعمدة رخام وحجر – كورنثي وأيوني',
+    },
     name: { en: 'Column Capitals', ar: 'تيجان الأعمدة' },
     tagline: { en: 'Corinthian and ornamental crowns', ar: 'تيجان كورنثية وزخرفية' },
     description: {
@@ -49,6 +57,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 3,
     slug: 'bases',
+    seoTitle: { en: 'Marble & Stone Column Bases', ar: 'قواعد أعمدة رخام وحجر' },
     name: { en: 'Column Bases', ar: 'قواعد الأعمدة' },
     tagline: { en: 'Plinths in every shape and size', ar: 'قواعد بمختلف الأشكال والأحجام' },
     description: {
@@ -63,6 +72,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 4,
     slug: 'square-balusters',
+    seoTitle: {
+      en: 'Square Hashemi Stone & Marble Balusters for Balustrades',
+      ar: 'برامق حجر هاشمي ورخام مربعة للدرابزين',
+    },
     name: { en: 'Square Balusters', ar: 'البرامق المربعة' },
     tagline: { en: 'Cut and profiled square sections', ar: 'برامق مربعة بتصميمات مختلفة' },
     description: {
@@ -77,6 +90,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 5,
     slug: 'round-balusters',
+    seoTitle: {
+      en: 'Round Turned Marble & Stone Balusters',
+      ar: 'برامق رخام وحجر مدورة (خرط) للدرابزين',
+    },
     name: { en: 'Turned Round Balusters', ar: 'البرامق المدورة (الخرط)' },
     tagline: { en: 'Lathe-turned in varied profiles', ar: 'خرط البرامق الدائرية بأشكال متنوعة' },
     description: {
@@ -91,6 +108,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 6,
     slug: 'lanterns',
+    seoTitle: { en: 'Stone & Marble Lanterns and Wall Sconces', ar: 'فوانيس وأباليك حجر ورخام' },
     name: { en: 'Lanterns & Sconces', ar: 'الفوانيس والأباليك' },
     tagline: { en: 'Stone lighting and gate-post pieces', ar: 'منتجات حجرية للإضاءة والبوابات' },
     description: {
@@ -105,6 +123,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 7,
     slug: 'fountains',
+    seoTitle: {
+      en: 'Marble & Stone Fountains for Gardens and Villas',
+      ar: 'نوافير رخام وحجر للحدائق والفلل',
+    },
     name: { en: 'Stone Fountains', ar: 'النوافير' },
     tagline: { en: 'Tiered basins in marble and stone', ar: 'نوافير رخامية وحجرية بعدة أدوار' },
     description: {
@@ -119,6 +141,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 8,
     slug: 'cornices',
+    seoTitle: {
+      en: 'Hashemi Stone & Marble Cornices for Façades',
+      ar: 'كرانيش حجر هاشمي ورخام للواجهات',
+    },
     name: { en: 'Cornices', ar: 'الكرانيش' },
     tagline: { en: 'Every size, every profile', ar: 'تنفيذ جميع المقاسات والأشكال' },
     description: {
@@ -133,6 +159,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 9,
     slug: 'column-slices',
+    seoTitle: {
+      en: 'Stone & Marble Column Slices and Pilasters',
+      ar: 'شرائح أعمدة وبلاسترات حجر ورخام',
+    },
     name: { en: 'Column Slices', ar: 'شرائح الأعمدة' },
     tagline: { en: 'Half-shafts for walls and pilasters', ar: 'أنصاف أعمدة للحوائط والبلاسترات' },
     description: {
@@ -147,6 +177,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 10,
     slug: 'sinks',
+    seoTitle: { en: 'Freestanding Marble Sinks', ar: 'أحواض رخام قائمة للحمامات' },
     name: { en: 'Marble Sinks', ar: 'أحواض رخام' },
     tagline: { en: 'Freestanding pedestal basins', ar: 'أحواض قائمة منحوتة من الرخام' },
     description: {

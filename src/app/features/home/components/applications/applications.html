@@ -18,12 +18,28 @@
 
   <!-- جدار الأعمال: صفّان متحركان بعكس بعض داخل عقود معمارية -->
   @for (row of rows; track $index) {
-    <div class="marquee wall" [class.rev]="$index === 1" [style.--dur]="$index === 0 ? '60s' : '75s'">
+    <div
+      class="marquee wall"
+      [class.rev]="$index === 1"
+      [style.--dur]="$index === 0 ? '60s' : '75s'"
+    >
       @for (k of [0, 1]; track k) {
         <div class="marquee-track">
           @for (p of row; track p.id) {
-            <a routerLink="/projects" class="arch-card" [attr.aria-label]="lang.l(p.title)" [attr.tabindex]="k === 0 ? 0 : -1">
-              <img [src]="p.image" [alt]="k === 0 ? lang.l(p.title) + ': ' + lang.l(p.caption) : ''" loading="eager" decoding="async" width="360" height="480" />
+            <a
+              routerLink="/projects"
+              class="arch-card"
+              [attr.aria-label]="lang.l(p.title)"
+              [attr.tabindex]="k === 0 ? 0 : -1"
+            >
+              <img
+                [src]="p.image"
+                [alt]="k === 0 ? lang.l(p.title) + ': ' + lang.l(p.caption) : ''"
+                loading="eager"
+                decoding="async"
+                width="360"
+                height="480"
+              />
               <span class="cap">{{ lang.l(p.title) }}</span>
             </a>
           }

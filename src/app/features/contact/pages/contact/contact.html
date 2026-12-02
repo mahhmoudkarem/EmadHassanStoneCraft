@@ -16,7 +16,9 @@
         <ul>
           @for (p of site.phones; track p.tel) {
             <li>
-              <a [href]="'tel:' + p.tel"><fa-icon [icon]="faPhone" /><span dir="ltr">{{ p.display }}</span></a>
+              <a [href]="'tel:' + p.tel"
+                ><fa-icon [icon]="faPhone" /><span dir="ltr">{{ p.display }}</span></a
+              >
             </li>
           }
         </ul>
@@ -26,7 +28,9 @@
         <h3>{{ lang.l(ui.contact.email) }}</h3>
         <ul>
           <li>
-            <a [href]="'mailto:' + site.email" class="mail"><fa-icon [icon]="faEnvelope" /><span dir="ltr">{{ site.email }}</span></a>
+            <a [href]="'mailto:' + site.email" class="mail"
+              ><fa-icon [icon]="faEnvelope" /><span dir="ltr">{{ site.email }}</span></a
+            >
           </li>
         </ul>
       </div>
@@ -34,7 +38,9 @@
       <div class="blk">
         <h3>{{ lang.l(ui.contact.address) }}</h3>
         <p><fa-icon [icon]="faLocationDot" class="gi" /> {{ lang.l(ui.contact.addressValue) }}</p>
-        <a [href]="site.mapsUrl" target="_blank" rel="noopener noreferrer" class="maplink">{{ lang.l(ui.contact.openMap) }}</a>
+        <a [href]="site.mapsUrl" target="_blank" rel="noopener noreferrer" class="maplink">{{
+          lang.l(ui.contact.openMap)
+        }}</a>
       </div>
 
       <div class="blk">
@@ -51,14 +57,33 @@
       <form (ngSubmit)="submit()" novalidate>
         <div class="f">
           <label for="name">{{ lang.l(ui.contact.name) }}</label>
-          <input id="name" name="name" [(ngModel)]="name" autocomplete="name" [attr.aria-invalid]="submitted() && nameInvalid" />
-          @if (submitted() && nameInvalid) { <small class="err" role="alert">{{ lang.l(ui.contact.errName) }}</small> }
+          <input
+            id="name"
+            name="name"
+            [(ngModel)]="name"
+            autocomplete="name"
+            [attr.aria-invalid]="submitted() && nameInvalid"
+          />
+          @if (submitted() && nameInvalid) {
+            <small class="err" role="alert">{{ lang.l(ui.contact.errName) }}</small>
+          }
         </div>
 
         <div class="f">
           <label for="phone">{{ lang.l(ui.contact.phone) }}</label>
-          <input id="phone" name="phone" type="tel" dir="ltr" [(ngModel)]="phone" autocomplete="tel" [class.rtl-ph]="lang.isArabic()" [attr.aria-invalid]="submitted() && phoneInvalid" />
-          @if (submitted() && phoneInvalid) { <small class="err" role="alert">{{ lang.l(ui.contact.errPhone) }}</small> }
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            dir="ltr"
+            [(ngModel)]="phone"
+            autocomplete="tel"
+            [class.rtl-ph]="lang.isArabic()"
+            [attr.aria-invalid]="submitted() && phoneInvalid"
+          />
+          @if (submitted() && phoneInvalid) {
+            <small class="err" role="alert">{{ lang.l(ui.contact.errPhone) }}</small>
+          }
         </div>
 
         <div class="f">
@@ -73,8 +98,17 @@
 
         <div class="f">
           <label for="message">{{ lang.l(ui.contact.message) }}</label>
-          <textarea id="message" name="message" rows="5" [(ngModel)]="message" [placeholder]="lang.l(ui.contact.messagePh)" [attr.aria-invalid]="submitted() && messageInvalid"></textarea>
-          @if (submitted() && messageInvalid) { <small class="err" role="alert">{{ lang.l(ui.contact.errMessage) }}</small> }
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            [(ngModel)]="message"
+            [placeholder]="lang.l(ui.contact.messagePh)"
+            [attr.aria-invalid]="submitted() && messageInvalid"
+          ></textarea>
+          @if (submitted() && messageInvalid) {
+            <small class="err" role="alert">{{ lang.l(ui.contact.errMessage) }}</small>
+          }
         </div>
 
         <button type="submit" class="btn btn-dark">
@@ -96,9 +130,18 @@
       <div>
         <span class="eyebrow" appReveal>{{ lang.l(ui.contact.mapEyebrow) }}</span>
         <h2 class="sec-title" appReveal [revealDelay]="80">{{ lang.l(ui.contact.mapTitle) }}</h2>
-        <p class="map-addr" appReveal [revealDelay]="120"><fa-icon [icon]="faLocationDot" />{{ lang.l(ui.contact.addressValue) }}</p>
+        <p class="map-addr" appReveal [revealDelay]="120">
+          <fa-icon [icon]="faLocationDot" />{{ lang.l(ui.contact.addressValue) }}
+        </p>
       </div>
-      <a [href]="directionsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-dark" appReveal [revealDelay]="160">
+      <a
+        [href]="directionsUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-dark"
+        appReveal
+        [revealDelay]="160"
+      >
         <fa-icon [icon]="faDiamondTurnRight" />
         {{ lang.l(ui.contact.directions) }}
       </a>

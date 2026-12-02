@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emadhassanstonecraft.com/sitemap.xml
+Sitemap: https://emadhassan-eg.com/sitemap.xml

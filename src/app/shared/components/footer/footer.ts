@@ -28,6 +28,7 @@ export class Footer {
     { path: '/', label: UI.nav.home },
     { path: '/about', label: UI.nav.about },
     { path: '/products', label: UI.nav.products },
+    { path: '/stones', label: UI.stones.link },
     { path: '/projects', label: UI.nav.projects },
     { path: '/services', label: UI.nav.services },
     { path: '/machines', label: UI.nav.machines },

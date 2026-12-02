@@ -11,8 +11,18 @@
     <div class="masonry">
       @for (p of projects; track p.id; let i = $index) {
         <figure class="fig" appReveal [revealDelay]="($index % 3) * 80">
-          <button type="button" (click)="start.set(i)" [attr.aria-label]="lang.l(ui.common.zoom) + ': ' + lang.l(p.title)">
-            <img [src]="p.image" [alt]="lang.l(p.title) + ': ' + lang.l(p.caption)" [attr.loading]="i < 2 ? 'eager' : 'lazy'" width="900" height="1100" />
+          <button
+            type="button"
+            (click)="start.set(i)"
+            [attr.aria-label]="lang.l(ui.common.zoom) + ': ' + lang.l(p.title)"
+          >
+            <img
+              [src]="p.image"
+              [alt]="lang.l(p.title) + ': ' + lang.l(p.caption)"
+              [attr.loading]="i < 2 ? 'eager' : 'lazy'"
+              width="900"
+              height="1100"
+            />
           </button>
           <figcaption>
             <b>{{ lang.l(p.title) }}</b>

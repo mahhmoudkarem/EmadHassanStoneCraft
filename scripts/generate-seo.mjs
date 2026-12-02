@@ -26,6 +26,7 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { path: '/', priority: '1.0', freq: 'weekly' },
   { path: '/products', priority: '0.9', freq: 'weekly' },
+  { path: '/stones', priority: '0.9', freq: 'monthly' },
   ...slugs.map((s) => ({ path: `/products/${s}`, priority: '0.8', freq: 'monthly' })),
   { path: '/projects', priority: '0.8', freq: 'weekly' },
   { path: '/services', priority: '0.7', freq: 'monthly' },

@@ -24,6 +24,8 @@ export interface Product {
   /** صورة الغلاف */
   cover: string;
   images: string[];
+  /** عنوان صفحة المنتج في جوجل (بالكلمات اللي الناس بتدوّر بيها) */
+  seoTitle: LocalizedText;
   /** وصف الصور (alt) */
   alt: LocalizedText;
 }

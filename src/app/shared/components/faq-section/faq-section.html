@@ -1,0 +1,22 @@
+<section class="faq">
+  <div class="container-x grid">
+    <div class="head">
+      <span class="eyebrow" appReveal>{{ lang.l(ui.faq.eyebrow) }}</span>
+      <h2 class="sec-title" appReveal [revealDelay]="80">{{ lang.l(ui.faq.title) }}</h2>
+      <a routerLink="/stones" class="more" appReveal [revealDelay]="120">{{
+        lang.l(ui.stones.link)
+      }}</a>
+    </div>
+    <div class="list">
+      @for (f of faq; track f.q.en; let i = $index) {
+        <details appReveal [revealDelay]="i * 60" [open]="i === 0">
+          <summary>
+            <span>{{ lang.l(f.q) }}</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>{{ lang.l(f.a) }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
